@@ -6,4 +6,5 @@
   - auto discovery
   - `beforeAll`, `beforeAllWith`, with
   - hspec1 vs hspec2
-  - auto discover with --no-main, manual Main.hs for specs wnr/90
+  - auto discover with --no-main, manual Main.hs for specs
+  - [hspec conf](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Spec.hs) and [before/after](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Main.hs)
