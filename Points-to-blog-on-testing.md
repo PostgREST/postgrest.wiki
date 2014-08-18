@@ -1,0 +1,9 @@
+- cabal test:
+  - options: --show-details=always --test-options=--color
+  - .cabal file, have to restate dependencies?
+  - --enable-test and cabal configure
+- hspec:
+  - auto discovery
+  - beforeAll, beforeAllWith, with
+  - hspec1 vs hspec2
+  - auto discover with --no-main, manual Main.hs for specs
