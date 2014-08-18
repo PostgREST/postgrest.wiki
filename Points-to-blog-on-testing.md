@@ -1,9 +1,9 @@
 - cabal test:
-  - options: --show-details=always --test-options=--color
+   - options: `--show-details=always --test-options=--color`
   - .cabal file, have to restate dependencies?
-  - --enable-test and cabal configure
+  - `--enable-test` and cabal configure
 - hspec:
   - auto discovery
-  - beforeAll, beforeAllWith, with
+  - `beforeAll`, `beforeAllWith`, with
   - hspec1 vs hspec2
-  - auto discover with --no-main, manual Main.hs for specs
+  - auto discover with --no-main, manual Main.hs for specs wnr/90
