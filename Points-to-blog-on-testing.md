@@ -8,6 +8,14 @@
   - hspec1 vs hspec2
   - auto discover with --no-main, manual Main.hs for specs
   - [hspec conf](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Spec.hs) and [before/after](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Main.hs)
+- hspec-wai
+  - always remember liftIO
+  - `shouldRespondWith` is in a whole other world (monad) from basic hspec stuff like `shouldBe`
+- HDBC
+  - By default it does "auto-transactions"
+  - Use the undocumented `connectPostgreSQL'` to manage your own transactions
+  - pg information meta tables don't update during a transaction
+  - pattern for our database-cleaner wannabe
 
 ```irc
 begriffs
