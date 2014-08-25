@@ -1,6 +1,6 @@
 - cabal test:
   - options: `--show-details=always --test-options=--color`
-  - focusing test(s): `--test-options="--m Module"`
+  - focusing test(s): `--test-options="-m Module"`
   - .cabal file, have to restate dependencies?
   - `--enable-test` and cabal configure
 - hspec:
