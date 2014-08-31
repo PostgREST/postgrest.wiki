@@ -17,6 +17,9 @@
   - Use the undocumented `connectPostgreSQL'` to manage your own transactions
   - pg information meta tables don't update during a transaction
   - pattern for our database-cleaner wannabe
+- regexes
+  - `regex-base` is the general interface (it supersedes Text.Regex)
+  - You also have to pick an implementation, see the feature matrix of implementations at http://www.haskell.org/haskellwiki/Regular_expressions
 
 ```irc
 begriffs
