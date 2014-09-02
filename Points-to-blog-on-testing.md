@@ -21,6 +21,14 @@
   - `regex-base` is the general interface (it supersedes Text.Regex)
   - You also have to pick an implementation, see the feature matrix of implementations at http://www.haskell.org/haskellwiki/Regular_expressions
 
+Improvement to hspec-wai, written by sol.
+```hs
+request_ :: Method -> ByteString -> [Header] -> LB.ByteString -> WaiSession SResponse
+request_ method path headers body = getApp >>= liftIO . runSession (Wai.srequest $ SRequest req body)
+ where
+   req = setPath defaultRequest {requestMethod = method, requestHeaders = headers} path
+```
+
 ```irc
 begriffs
 Is there a way to run an IO action around an entire hspec test suite? I see "after" but not "afterAll" in the docs. Specifically I want to clean up a database connection made in the beforeAll code.
