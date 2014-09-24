@@ -20,6 +20,8 @@
 - regexes
   - `regex-base` is the general interface (it supersedes Text.Regex)
   - You also have to pick an implementation, see the feature matrix of implementations at http://www.haskell.org/haskellwiki/Regular_expressions
+- `cabal install` vs `cabal build`
+  - one saves the binary in `dist/build/myapp/`, and the other in `dist/dist-sandbox-[hex]/build/myapp/`
 
 Improvement to hspec-wai, written by sol.
 ```hs
