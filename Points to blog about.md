@@ -22,6 +22,7 @@
   - You also have to pick an implementation, see the feature matrix of implementations at http://www.haskell.org/haskellwiki/Regular_expressions
 - `cabal install` vs `cabal build`
   - one saves the binary in `dist/build/myapp/`, and the other in `dist/dist-sandbox-[hex]/build/myapp/`
+- short guide to optparse-applicative. How do you do a custom validation (for instance checking that a url is really in url format)
 
 Improvement to hspec-wai, written by sol.
 ```hs
