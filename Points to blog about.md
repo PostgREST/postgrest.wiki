@@ -9,6 +9,7 @@
   - hspec1 vs hspec2
   - auto discover with --no-main, manual Main.hs for specs
   - [hspec conf](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Spec.hs) and [before/after](https://github.com/hspec/hspec/blob/master/hspec-discover/integration-test/with-no-main/Main.hs)
+  - use shouldReturn to get things out of a monad rather than shouldBe
 - hspec-wai
   - always remember liftIO
   - `shouldRespondWith` is in a whole other world (monad) from basic hspec stuff like `shouldBe`
