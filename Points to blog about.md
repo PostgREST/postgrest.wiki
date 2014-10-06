@@ -25,6 +25,7 @@
   - one saves the binary in `dist/build/myapp/`, and the other in `dist/dist-sandbox-[hex]/build/myapp/`
 - short guide to optparse-applicative. How do you do a custom validation (for instance checking that a url is really in url format)
 - Using http basic auth + api keys + tls. Best practices and a demo. http://tools.ietf.org/html/draft-ietf-httpbis-p7-auth-19#section-4.4
+- https://github.com/philopon/sandbox-move can come in handy as Brian can attest
 
 Improvement to hspec-wai, written by sol.
 ```hs
