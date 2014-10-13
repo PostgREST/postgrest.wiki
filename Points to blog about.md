@@ -34,6 +34,8 @@ request_ method path headers body = getApp >>= liftIO . runSession (Wai.srequest
  where
    req = setPath defaultRequest {requestMethod = method, requestHeaders = headers} path
 ```
+- There is some boilerplate in catching any exception
+- hdbc timeout
 
 ```irc
 begriffs
