@@ -36,6 +36,7 @@ request_ method path headers body = getApp >>= liftIO . runSession (Wai.srequest
 ```
 - There is some boilerplate in catching any exception
 - hdbc timeout
+- Consolidating Maybes with join, mapMaybes, catMaybes
 
 ```irc
 begriffs
