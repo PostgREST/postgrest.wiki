@@ -26,3 +26,5 @@ request_ method path headers body = getApp >>= liftIO . runSession (Wai.srequest
 - hdbc timeout
 - Consolidating Maybes with join, mapMaybes, catMaybes
 - Data.Coerce for newtypes like Any/All Bool monoids
+- Hasql craziness
+  - Session unlifting
