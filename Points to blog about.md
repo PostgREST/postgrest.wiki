@@ -28,3 +28,4 @@ request_ method path headers body = getApp >>= liftIO . runSession (Wai.srequest
 - Data.Coerce for newtypes like Any/All Bool monoids
 - Hasql craziness
   - Session unlifting
+  - Do things inside Tx as much as possible to work within a single connection
