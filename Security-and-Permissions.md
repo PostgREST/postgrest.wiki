@@ -56,6 +56,38 @@ GRANT SELECT ON ALL TABLES IN SCHEMA "1" TO anon;
 
 The reason for the schema called "1" can be found in the [versioning guide](https://github.com/begriffs/postgrest/wiki/API-Versioning).
 
-#### Read-only access but with a superuser
+#### Signed in authors can edit own content
 
-#### Collaborative site where authors can access only own content
+For this example you'll need the auth table outlined above. You'll also need a special role that we'll call "authenticator" (but which you can name however you like). Our system will have anonymous users, authors, and the authenticator.
+
+So the system needs a notion of author:
+
+```SQL
+CREATE ROLE author NOLOGIN;
+GRANT USAGE ON SCHEMA "1" TO author;
+GRANT ALL ON "1".articles TO author;
+GRANT author TO authenticator;
+```
+
+That last line allows the authenticator to assume the identity of an author when requested by a web client. It's important for security that the authenticator is not a member of any highly privileged groups.
+
+Say we want to create a new user, in particular an author. How do we do this? If the anonymous user has write-access to the `postgrest.auth` table then a web client can request an account through a post-only PostgREST route:
+
+```
+POST /postgrest/users
+{
+  "id": "jdoe",
+  "pass": "supersecret",
+  "role": "author"
+}
+```
+
+Notice the server abilities are themselves determined by database permissions. If you want to prohibit anonymous user creation then don't give the anonymous user write access to the table.
+
+At this point a web client can use jdoe/supersecret in HTTP Basic auth headers and the authenticator will switch to the author role when executing commands. So if we have an `articles` table that anonymous users cannot see but authors can then we're almost done.
+
+Here's the remaining challenge: preventing authors from tampering with each others' articles. This is known as row-level security and PostgreSQL 9.5 will support it succinctly and fully. But we can fake it even today using triggers.
+
+```SQL
+
+```
