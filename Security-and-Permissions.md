@@ -14,13 +14,12 @@ To support HTTP authentication you need to create a schema and table that PostgR
 CREATE SCHEMA postgrest;
 SET search_path = postgrest, pg_catalog;
 
-CREATE TABLE auth (
-    id character varying NOT NULL,
-    rolname name NOT NULL,
-    pass character(60) NOT NULL
-);
-ALTER TABLE ONLY auth
-    ADD CONSTRAINT auth_pkey PRIMARY KEY (id);
+CREATE TABLE postgrest.auth (
+  id character varying NOT NULL,
+  rolname name NOT NULL,
+  pass character(60) NOT NULL,
+  CONSTRAINT auth_pkey PRIMARY KEY (id)
+) WITH ( OIDS=FALSE );
 
 CREATE FUNCTION check_role_exists() RETURNS trigger
     LANGUAGE plpgsql
@@ -34,7 +33,11 @@ if not exists (select 1 from pg_roles as r where r.rolname = new.rolname) then
 end
 $$;
 
-CREATE CONSTRAINT TRIGGER ensure_auth_role_exists AFTER INSERT OR UPDATE ON auth NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE PROCEDURE check_role_exists();
+CREATE CONSTRAINT TRIGGER ensure_auth_role_exists
+  AFTER INSERT OR UPDATE
+  ON postgrest.auth
+  FOR EACH ROW
+  EXECUTE PROCEDURE postgrest.check_role_exists();
 ```
 
 Rather than having the database do password hashing for us, PostgREST does it all internally with bcrypt so that no plaintext passwords can leak into the server logs.
