@@ -46,6 +46,16 @@ Now let's consider how we might implement various security scenarios.
 
 #### Read-only access to everything for everyone
 
+Quite easy really, you don't even need to create the auth table. Just create a role with read-only access to some or all tables in a schema:
+
+```SQL
+CREATE ROLE anon NOLOGIN;
+GRANT USAGE ON SCHEMA "1" TO anon;
+GRANT SELECT ON ALL TABLES IN SCHEMA "1" TO anon;
+```
+
+The reason for the schema called "1" can be found in the [versioning guide](https://github.com/begriffs/postgrest/wiki/API-Versioning).
+
 #### Read-only access but with a superuser
 
 #### Collaborative site where authors can access only own content
