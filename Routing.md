@@ -2,7 +2,7 @@
 
 Every view and table accessible by the active db role is exposed in a one-level deep route. There are no `deeply/nested/routes`. Each route provides `OPTIONS`, `GET`, `POST`, `PUT`, and `DELETE` verbs depending entirely on database permissions. (POST data must be JSON, not `x-www-form-urlencoded`.)
 
-This means you don't have to create "models," "controllers," or security logic. If you want a new resource `/foo`, just create a new table or view called `foo` to a schema named after the current version number, starting at "1". For more details about versioning and the schemas see [this](https://github.com/begriffs/postgrest/wiki/API-Versioning).
+This means you don't have to create "models," "controllers," or security logic. If you want a new resource `/foo`, just create a new table or view called `foo` in a schema named after the current version number, starting at "1". For more details about versioning and the schemas see [this](https://github.com/begriffs/postgrest/wiki/API-Versioning).
 
 ### Filtering and ordering
 
