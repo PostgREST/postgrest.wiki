@@ -1,10 +1,10 @@
 ### Scaffolding roles
 
-PostgREST supports both anonymous and authenticated access. It requires information about two database roles (not necessarily distinct) to operate.
+PostgREST supports both anonymous and authenticated access. It requires information about two database roles (not necessarily distinct).
 
-The first is the anonymous role, the role used to execute all database queries for users who do not specify HTTP authentication headers. To set access for anonymous users, create a database role with the desired permissions and specify it with the `--anonymous` command line argument.
+The first is the anonymous role, the role used to execute all database queries for users who do not specify HTTP authentication headers. To set access for anonymous users create a database role with the desired permissions and specify it with the `--anonymous` command line argument.
 
-All other users route through the "authenticator" role, which is created with enough database privileges to be able to `SET ROLE` to the other users. It is specified by the `--db-user` command line argument.
+All other users route through the "authenticator" role which is created with enough database privileges to be able to `SET ROLE` to the other users. It is specified by the `--db-user` command line argument.
 
 ### Example scenarios
 
@@ -65,7 +65,6 @@ So the system needs a notion of author:
 ```SQL
 CREATE ROLE author NOLOGIN;
 GRANT USAGE ON SCHEMA "1" TO author;
-GRANT ALL ON "1".articles TO author;
 GRANT author TO authenticator;
 ```
 
@@ -86,8 +85,45 @@ Notice the server abilities are themselves determined by database permissions. I
 
 At this point a web client can use jdoe/supersecret in HTTP Basic auth headers and the authenticator will switch to the author role when executing commands. So if we have an `articles` table that anonymous users cannot see but authors can then we're almost done.
 
-Here's the remaining challenge: preventing authors from tampering with each others' articles. This is known as row-level security and PostgreSQL 9.5 will support it succinctly and fully. But we can fake it even today using triggers.
+Here's the remaining challenge: preventing authors from tampering with each others' articles. This is known as row-level security and PostgreSQL 9.5 will support it succinctly and fully. But we can fake it even today using update/insert triggers and a view.
 
 ```SQL
+-- underlying source table
+CREATE TABLE "1".all_articles (
+  body text,
+  id serial NOT NULL,
+  owner name NOT NULL,
+  CONSTRAINT posts_pkey PRIMARY KEY (id)
+) WITH ( OIDS=FALSE );
 
+-- view for reading/writing
+CREATE OR REPLACE VIEW "1".articles AS 
+ SELECT posts.body,
+    posts.id,
+    posts.owner
+   FROM "1".all_articles
+  WHERE posts.owner = "current_user"();
+
+GRANT ALL ON TABLE "1".articles TO author;
+
+-- the trigger function to bookkeep owners
+CREATE OR REPLACE FUNCTION postgrest.update_owner()
+  RETURNS trigger AS
+$BODY$
+BEGIN
+   NEW.owner = current_user; 
+   RETURN NEW;
+END;
+$BODY$
+  LANGUAGE plpgsql VOLATILE
+  COST 100;
+
+-- activate it on all_articles
+CREATE TRIGGER articles_owner_track
+  BEFORE INSERT OR UPDATE
+  ON "1".all_articles
+  FOR EACH ROW
+  EXECUTE PROCEDURE postgrest.update_owner();
 ```
+
+Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. Also an anonymous user can see neither `articles` or `all_articles`.
