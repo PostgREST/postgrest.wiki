@@ -45,5 +45,5 @@ Then create `2.bar` to call the function and hence make requests for version two
 
 ```SQL
 CREATE OR REPLACE VIEW "2".bar AS 
- SELECT 1 FROM "1".hide_view()
+ SELECT 1 FROM "2".hide_view()
 ```
