@@ -16,3 +16,26 @@ Requests for `/foo` with version _n_ get translated internally to `n.foo`, meani
 
 Suppose you want to release a new version, version 2 say, where the `/foo` resource introduces a breaking change, `/bar` is removed and the other resources behave as they used to. You would do this by adding a new schema with overriding views and modifying the schema search path.
 
+```SQL
+CREATE SCHEMA "2";
+GRANT USAGE ON SCHEMA "2" TO PUBLIC;
+ALTER DATABASE your_db SET search_path = "2", "1";
+```
+
+OK, we've seen how to override `/foo` but how do we remove `/bar`? The trick will be to override it but do so with a view that simulates a table not found exception. We'll need a helper function:
+
+```SQL
+CREATE FUNCTION "2".hide_view() RETURNS void LANGUAGE plpgsql AS
+$BODY$  
+BEGIN
+  RAISE undefined_table;
+END;
+$BODY$
+```
+
+Then `/bar` calls the function to raise the 404.
+
+```SQL
+CREATE OR REPLACE VIEW "2".bar AS 
+ SELECT 1 FROM "1".hide_view()
+```
