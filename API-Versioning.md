@@ -14,7 +14,7 @@ Requests for `/foo` with version _n_ get translated internally to `n.foo`, meani
 
 ### Releasing a new version
 
-Suppose you want to release a new version, version 2 say, where the `/foo` resource introduces a breaking change, `/bar` is removed and the other resources behave as they used to. You would do this by adding a new schema with overriding views and modifying the schema search path.
+Suppose you want to release a new version, version 2 say, where the `/foo` resource introduces a breaking change, `/bar` is removed and the other resources behave as they used to. You would do this by adding a new schema, adding the overriding views, and modifying the schema search path.
 
 ```SQL
 CREATE SCHEMA "2";
