@@ -22,7 +22,15 @@ GRANT USAGE ON SCHEMA "2" TO PUBLIC;
 ALTER DATABASE your_db SET search_path = "2", "1";
 ```
 
-OK, we've seen how to override `/foo` but how do we remove `/bar`? The trick will be to override it but do so with a view that simulates a table not found exception. We'll need a helper function:
+To override `1.foo` create a `2.foo`:
+
+```SQL
+CREATE OR REPLACE VIEW "2".foo AS
+  -- ... your view 
+
+```
+
+OK, we've seen how to override `/foo` but how do we remove `/bar`? The trick will be to override it but do so with a view that simulates a table-not-found exception. We'll need a helper function:
 
 ```SQL
 CREATE FUNCTION "2".hide_view() RETURNS void LANGUAGE plpgsql AS
@@ -33,7 +41,7 @@ END;
 $BODY$
 ```
 
-Then `/bar` calls the function to raise the 404.
+Then create `2.bar` to call the function and hence make requests for version two of `/bar` return HTTP status 404.
 
 ```SQL
 CREATE OR REPLACE VIEW "2".bar AS 
