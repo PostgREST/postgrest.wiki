@@ -44,7 +44,7 @@ Rather than having the database do password hashing for us, PostgREST does it al
 
 Now let's consider how we might implement various security scenarios.
 
-#### Read-only access to everything for everyone
+#### Scenario: Read-only access to everything for everyone
 
 Quite easy really, you don't even need to create the auth table. Just create a role with read-only access to some or all tables in a schema:
 
@@ -56,7 +56,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA "1" TO anon;
 
 The reason for the schema called "1" can be found in the [versioning guide](https://github.com/begriffs/postgrest/wiki/API-Versioning).
 
-#### Signed in authors can edit own content
+#### Scenario: Signed in authors can edit own content
 
 For this example you'll need the auth table outlined above. You'll also need a special role that we'll call "authenticator" (but which you can name however you like). Our system will have anonymous users, authors, and the authenticator.
 
