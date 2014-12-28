@@ -126,4 +126,4 @@ CREATE TRIGGER articles_owner_track
   EXECUTE PROCEDURE postgrest.update_owner();
 ```
 
-Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. Also an anonymous user can see neither `articles` or `all_articles`.
+Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. Also an anonymous user can see neither `articles` nor `all_articles`.
