@@ -43,3 +43,21 @@ GET /people?order=age
 ```
 
 ### Limiting
+
+PostgREST uses HTTP range headers for limiting and describing the size of results. Every response contains the current range and total results:
+
+```
+Range-Unit: items
+Content-Range → 0-14/15
+```
+
+This means items zero through fourteen are returned out of a total of fifteen -- i.e. all of them. This information is available in every response and can help you render pagination controls on the client. This is a RFC7233-compliant solution that keeps the response JSON cleaner.
+
+To requests limits and offsets translate into ranges and set the request headers
+
+```
+Range-Unit: items
+Range: 0-4
+```
+
+You can also use open-ended ranges for an offset with no limit: `Range: 10-`.
