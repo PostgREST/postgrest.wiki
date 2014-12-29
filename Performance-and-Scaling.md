@@ -2,6 +2,6 @@
 
 The server has good performance even on limited hardware. This is a load test of **PostgREST 0.2.4.8** on the **free tier of Heroku** (a single web dyno) connected to the **smallest Amazon RDS database** instance: db.t2.micro with 1 vcpu, 1 GiB ram. This database instance supports a database pool of up to 66 concurrent connections.
 
-As you can see, we get sub-second response times for up to 250 concurrent users as measured by [loader.io](loader.io).
+As you can see, we get sub-second response times for up to 250 concurrent users as measured by [loader.io](loader.io). The test measures doing unauthenticated GET requests to retrieve the contents of a small table.
 
 ![Heroku + db.t2.micro rds instance](https://cloud.githubusercontent.com/assets/911911/5565480/db24ea60-8eb3-11e4-89a7-1be6995ea915.png)
