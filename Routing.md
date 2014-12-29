@@ -53,7 +53,7 @@ PATCH /people?age=lt.13
 }
 ```
 
-This affects any rows matched by the url param filters, overwrites any fields specified in in the payload JSON and leaves the other fields unaffected. Note that although the payload is not in the JSON patch format specified by [RFC6902](https://tools.ietf.org/html/rfc6902) HTTP does not specify which patch format to use. Our format more pleasant, meant for basic field replacements, and not at all "incorrect."
+This affects any rows matched by the url param filters, overwrites any fields specified in in the payload JSON and leaves the other fields unaffected. Note that although the payload is not in the JSON patch format specified by [RFC6902](https://tools.ietf.org/html/rfc6902), HTTP does not specify which patch format to use. Our format more pleasant, meant for basic field replacements, and not at all "incorrect."
 
 ### Limiting
 
