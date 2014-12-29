@@ -5,3 +5,13 @@ The server has good performance even on limited hardware. This is a load test of
 As you can see, we get sub-second response times for up to 250 concurrent users as measured by [loader.io](loader.io). The test measures doing unauthenticated GET requests to retrieve the contents of a small table.
 
 ![Heroku + db.t2.micro rds instance](https://cloud.githubusercontent.com/assets/911911/5565480/db24ea60-8eb3-11e4-89a7-1be6995ea915.png)
+
+### Deploying on Heroku
+
+Follow the instructions in the [postgrest buildpack](https://github.com/begriffs/postgrest-heroku). Note you can scale the number of web servers to accommodate traffic by
+
+```bash
+heroku ps:scale web=n
+```
+
+or use a service like [HireFire](http://hirefire.io/) to autoscale based on speed measurements.
