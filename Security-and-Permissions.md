@@ -81,7 +81,7 @@ POST /postgrest/users
 }
 ```
 
-*Important:* do not try to insert rows into the auth table by hand. Use the above route as it encrypts the password with specific settings of `bcrypt`.
+**Important:** do not try to insert rows into the auth table by hand. Use the above route as it encrypts the password with specific settings of `bcrypt`.
 
 Notice the server abilities are themselves determined by database permissions. If you want to prohibit anonymous user creation then don't give the anonymous user write access to the table.
 
