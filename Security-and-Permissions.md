@@ -81,6 +81,8 @@ POST /postgrest/users
 }
 ```
 
+*Important:* do not try to insert rows into the auth table by hand. Use the above route as it encrypts the password with specific settings of `bcrypt`.
+
 Notice the server abilities are themselves determined by database permissions. If you want to prohibit anonymous user creation then don't give the anonymous user write access to the table.
 
 At this point a web client can use jdoe/supersecret in HTTP Basic auth headers and the authenticator will switch to the author role when executing commands. So if we have an `articles` table that anonymous users cannot see but authors can then we're almost done.
