@@ -27,6 +27,8 @@ which retrieves everyone who is less than thirteen years old. Adding multiple pa
 <tr><td>neq</td><td>not equal</td></tr>
 <tr><td>like</td><td>LIKE operator (use * in place of %)</td></tr>
 <tr><td>ilike</td><td>ILIKE operator (use * in place of %)</td></tr>
+<tr><td>is</td><td>checking for exact equality (null,true,false)</td></tr>
+<tr><td>isnot</td><td>checking for exact inequality</td></tr>
 </tbody>
 </table>
 
