@@ -46,6 +46,8 @@ If no direction is specified it defaults to descending order, e.g. this is valid
 GET /people?order=age
 ```
 
+If you care where nulls are sorted, add `nullsfirst` or `nullslast`, e.g. `/people?order=age.nullsfirst`.
+
 ### Bulk Updates
 
 To change parts of a row or rows use the `PATCH` verb. For instance, here is how to mark all young people as children.
