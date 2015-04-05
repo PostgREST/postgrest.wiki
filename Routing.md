@@ -48,6 +48,16 @@ GET /people?order=age
 
 If you care where nulls are sorted, add `nullsfirst` or `nullslast`, e.g. `/people?order=age.nullsfirst`.
 
+### JSON columns
+
+PostgreSQL >=9.4.2 supports native JSON columns and can even index them by internal keys using the `jsonb` column type. PostgREST allows you to filter results by internal JSON object values. Use the single- and double-arrows to path into and obtain values, e.g.
+
+```HTTP
+GET /stuff?json_col->a->>b=eq.2
+```
+
+This query finds rows in `stuff` where `json_col->'a'->>'b'` is equal to 2 (or "2" -- it coerces as needed). The final arrow must be the double kind, `->>`, or else PostgREST will not attempt to look inside the JSON.
+
 ### Bulk Updates
 
 To change parts of a row or rows use the `PATCH` verb. For instance, here is how to mark all young people as children.
