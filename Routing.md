@@ -29,6 +29,7 @@ which retrieves everyone who is less than thirteen years old. Adding multiple pa
 <tr><td>ilike</td><td>ILIKE operator (use * in place of %)</td></tr>
 <tr><td>is</td><td>checking for exact equality (null,true,false)</td></tr>
 <tr><td>isnot</td><td>checking for exact inequality</td></tr>
+<tr><td>in</td><td>one of a list of values e.g. `?a=in.1,2,3`</td></tr>
 </tbody>
 </table>
 
