@@ -59,6 +59,19 @@ GET /stuff?json_col->a->>b=eq.2
 
 This query finds rows in `stuff` where `json_col->'a'->>'b'` is equal to 2 (or "2" -- it coerces as needed). The final arrow must be the double kind, `->>`, or else PostgREST will not attempt to look inside the JSON.
 
+### Bulk Inserts
+
+While regular insertion uses JSON to encode the value, bulk insertion uses CSV. Simply post to a table route with `Content-Type: text/csv` and include the names of the columns as the first row. For instance
+
+POST /people
+```
+name,age,height
+J Doe,62,70
+Jonas,10,55
+```
+
+An empty field (`,,`) is coerced to an empty string and the reserved word `NULL` is mapped to the SQL null value.
+
 ### Bulk Updates
 
 To change parts of a row or rows use the `PATCH` verb. For instance, here is how to mark all young people as children.
