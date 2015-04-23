@@ -59,6 +59,17 @@ GET /stuff?json_col->a->>b=eq.2
 
 This query finds rows in `stuff` where `json_col->'a'->>'b'` is equal to 2 (or "2" -- it coerces as needed). The final arrow must be the double kind, `->>`, or else PostgREST will not attempt to look inside the JSON.
 
+### Single Inserts
+
+To create a row in a database table post a JSON object whose keys are the names of the columns you would like to create. Missing keys will be set to default values if they are defined.
+
+POST /table_name
+```json
+{ "col1": "value1", "col2": "value2" }
+```
+
+The response will include a `Location` header describing where to find the new object. If you would like to get the full object back from your post, include the header `Prefer: return=representation`. That way you won't have to make another HTTP call to discover created properties such as an object ID.
+
 ### Bulk Inserts
 
 While regular insertion uses JSON to encode the value, bulk insertion uses CSV. Simply post to a table route with `Content-Type: text/csv` and include the names of the columns as the first row. For instance
