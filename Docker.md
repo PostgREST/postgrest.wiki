@@ -4,9 +4,12 @@
 FROM centos
  
 RUN yum install -y tar wget postgresql-devel
-RUN wget http://bin.begriffs.com/dbapi/heroku/postgrest-0.2.8.0.tar.xz
-RUN tar --xz -xvf postgrest-0.2.8.0.tar.xz
-RUN mv postgrest-0.2.8.0 /usr/local/bin/postgrest
+
+ENV POSTGREST_VERSION 0.2.8.9
+
+RUN wget http://bin.begriffs.com/dbapi/heroku/postgrest-${POSTGREST_VERSION}.tar.xz
+RUN tar --xz -xvf postgrest-${POSTGREST_VERSION}.tar.xz
+RUN mv postgrest-${POSTGREST_VERSION} /usr/local/bin/postgrest
  
 CMD postgrest  --db-host localhost  --db-port 5432     \
                --db-name my_db      --db-user postgres \
