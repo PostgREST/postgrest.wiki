@@ -129,3 +129,20 @@ CREATE TRIGGER articles_owner_track
 ```
 
 Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. Also an anonymous user can see neither `articles` nor `all_articles`.
+
+### JSON Web Tokens
+
+[JWT](https://en.wikipedia.org/wiki/JSON_Web_Token) allows the server to cryptographically sign claims held by the client. A server signed token provides a stateless way for the client to authenticate, as well as the ability for expiring access and other features.
+
+To acquire a token, post a json payload to `/postgrest/tokens`. The request should have the form
+
+```json
+{ "id": "user", "pass": "abc123" }
+```
+
+Include the response token in future HTTP requests in the Authorization header
+
+```HTTP
+GET /foo
+Authorization: Bearer [token]
+```
