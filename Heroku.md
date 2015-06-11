@@ -1,6 +1,6 @@
 ### Troubleshooting Heroku deployments
 
-**Note that the Heroku PostgreSQL addon will not work **because it does not support having multiple database roles.  Instead, it is recommended to create an instance of Postgres using Amazon RDS.  
+*Note that the Heroku PostgreSQL addon will not work* because it does not support having multiple database roles.  Instead, it is recommended to create an instance of Postgres using Amazon RDS.  
 
 Here are some general tips when creating a Postgres instance on RDS:
 * Be sure to use the Virginia data center because that's where Heroku's dynos are
