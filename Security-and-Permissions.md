@@ -87,14 +87,15 @@ Notice the server abilities are themselves determined by database permissions. I
 
 At this point a web client can use jdoe/supersecret in HTTP Basic auth headers and the authenticator will switch to the author role when executing commands. So if we have an `articles` table that anonymous users cannot see but authors can then we're almost done.
 
-Here's the remaining challenge: preventing authors from tampering with each others' articles. This is known as row-level security and PostgreSQL 9.5 will support it succinctly and fully. But we can fake it even today using update/insert triggers and a view.
+Here's the remaining challenge: preventing authors from tampering with each others' articles. This is known as row-level security and we can implement it using update/insert triggers and a view.
+PostgREST exposes the current user id as `user_vars.user_id`, which is a variable we can use inside triggers and functions.
 
 ```SQL
 -- underlying source table
 CREATE TABLE "1".all_articles (
   body text,
   id serial NOT NULL,
-  owner name NOT NULL,
+  owner character NOT NULL,
   CONSTRAINT posts_pkey PRIMARY KEY (id)
 ) WITH ( OIDS=FALSE );
 
@@ -104,7 +105,7 @@ CREATE OR REPLACE VIEW "1".articles AS
     posts.id,
     posts.owner
    FROM "1".all_articles
-  WHERE posts.owner = "current_user"();
+  WHERE posts.owner = current_setting('user_vars.user_id');
 
 GRANT ALL ON TABLE "1".articles TO author;
 
@@ -113,7 +114,7 @@ CREATE OR REPLACE FUNCTION postgrest.update_owner()
   RETURNS trigger AS
 $BODY$
 BEGIN
-   NEW.owner = current_user; 
+   NEW.owner = current_setting('user_vars.user_id'); 
    RETURN NEW;
 END;
 $BODY$
