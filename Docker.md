@@ -1,9 +1,5 @@
 ### Containerizing PostgREST
 
-Some things are out of date here. TODO:
-- Move this into a Dockerfile somewhere in the project
-- The newest binaries are no longer stored at bin.begriffs.com, they are github release files
-
 ```dockerfile
 FROM centos
  
