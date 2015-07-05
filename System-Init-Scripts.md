@@ -1,6 +1,6 @@
 ### Debian
 
-Installation:
+#### Installation
 `cp postgrest-wrapper /usr/local/bin  
  cp postgrest.init.d /etc/init.d/postgrest  
  update-rc.d postgrest defaults  
