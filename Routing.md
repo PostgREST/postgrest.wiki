@@ -1,53 +1,79 @@
 ### URLs
 
-Every view and table accessible by the active db role is exposed in a one-level deep route. There are no `deeply/nested/routes`. Each route provides `OPTIONS`, `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` verbs depending entirely on database permissions. (POST data must be JSON, not `x-www-form-urlencoded`.)
+The list of accessible tables and views is returned at:
+
+```HTTP
+GET /
+```
+
+Every view and table accessible by the active db role is exposed in a one-level deep route. The full contents of table `people` is returned at:
+
+```HTTP
+GET /people
+```
+
+There are no `deeply/nested/routes`. Each route provides `OPTIONS`, `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` verbs depending entirely on database permissions. (POST data must be JSON, not `x-www-form-urlencoded`.)
 
 This means you don't have to create "models," "controllers," or security logic. If you want a new resource `/foo`, just create a new table or view called `foo` in a schema named after the current version number, starting at "1". For more details about versioning and the schemas see [this](https://github.com/begriffs/postgrest/wiki/API-Versioning).
 
-### Filtering and ordering
+### Filtering
 
-Any column in a table can be filtered or ordered through URL query parameters. For instance to find all children in a `/people` route you might request
+Any column in a table can be filtered or ordered through URL query parameters. For instance, to return people aged under 13 years old:
 
 ```HTTP
 GET /people?age=lt.13
 ```
 
-which retrieves everyone who is less than thirteen years old. Adding multiple params conjoins the conditions. The available operators are
+Adding multiple parameters conjoins the conditions:
+
+```HTTP
+GET /people?age=lt.13&student=eq.true
+```
+
+These operators are available:
 
 <table>
 <thead>
 <tr><th>abbreviation</th><th>meaning</th></tr>
 </thead>
 <tbody>
-<tr><td>eq</td><td>equals</td></tr>
-<tr><td>gt</td><td>greater than</td></tr>
-<tr><td>lt</td><td>less than</td></tr>
-<tr><td>gte</td><td>greater than or equal</td></tr>
-<tr><td>lte</td><td>less than or equal</td></tr>
-<tr><td>neq</td><td>not equal</td></tr>
-<tr><td>like</td><td>LIKE operator (use * in place of %)</td></tr>
-<tr><td>ilike</td><td>ILIKE operator (use * in place of %)</td></tr>
-<tr><td>is</td><td>checking for exact equality (null,true,false)</td></tr>
-<tr><td>isnot</td><td>checking for exact inequality</td></tr>
-<tr><td>in</td><td>one of a list of values e.g. `?a=in.1,2,3`</td></tr>
+<tr><td><code>eq</code></td><td>equals</td></tr>
+<tr><td><code>gt</code></td><td>greater than</td></tr>
+<tr><td><code>lt</code></td><td>less than</td></tr>
+<tr><td><code>gte</code></td><td>greater than or equal</td></tr>
+<tr><td><code>lte</code></td><td>less than or equal</td></tr>
+<tr><td><code>neq</code></td><td>not equal</td></tr>
+<tr><td><code>like</code></td><td>LIKE operator (use * in place of %)</td></tr>
+<tr><td><code>ilike</code></td><td>ILIKE operator (use * in place of %)</td></tr>
+<tr><td><code>is</code></td><td>checking for exact equality (null,true,false)</td></tr>
+<tr><td><code>isnot</code></td><td>checking for exact inequality</td></tr>
+<tr><td><code>in</code></td><td>one of a list of values e.g. `?a=in.1,2,3`</td></tr>
 </tbody>
 </table>
 
 For more complicated conditions, joins, or statistical functions you will have to create a new view in the database.
 
-One of the param words is reserved, and that is `order`. It's a reserved word in SQL too so you probably wouldn't want to name a column that anyway. It uses a comma-separated list of columns and directions like so
+### Ordering
+
+The reserved word `order` applies an `ORDER BY` clause.  It uses a comma-separated list of columns and directions:
 
 ```HTTP
 GET /people?order=age.desc,height.asc
 ```
 
-If no direction is specified it defaults to descending order, e.g. this is valid
+If no direction is specified it defaults to descending order:
 
 ```HTTP
 GET /people?order=age
 ```
 
-If you care where nulls are sorted, add `nullsfirst` or `nullslast`, e.g. `/people?order=age.nullsfirst`.
+If you care where nulls are sorted, add `nullsfirst` or `nullslast`:
+
+```HTTP
+GET /people?order=age.nullsfirst
+```
+
+If you happen to have a field called `order` it can't be accessed this way.
 
 ### JSON columns
 
@@ -63,8 +89,8 @@ This query finds rows in `stuff` where `json_col->'a'->>'b'` is equal to 2 (or "
 
 To create a row in a database table post a JSON object whose keys are the names of the columns you would like to create. Missing keys will be set to default values if they are defined.
 
+```HTTP
 POST /table_name
-```json
 { "col1": "value1", "col2": "value2" }
 ```
 
@@ -74,8 +100,8 @@ The response will include a `Location` header describing where to find the new o
 
 While regular insertion uses JSON to encode the value, bulk insertion uses CSV. Simply post to a table route with `Content-Type: text/csv` and include the names of the columns as the first row. For instance
 
+```HTTP
 POST /people
-```
 name,age,height
 J Doe,62,70
 Jonas,10,55
