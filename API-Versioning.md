@@ -10,7 +10,7 @@ the version is two. For now the server actually ignores the other part as it cur
 
 ### Implementation
 
-Requests for `/foo` with version _n_ get translated internally to `n.foo`, meaning the view (or table) `foo` in schema `n`. An existing database is unlikely to have schemas named 1, 2 etc, so the first step in using PostgREST on an existing database is to add the schema 1 and create views in it that refer to underlying tables. This should handle both read and write operations because Postgres 9 supports auto-updatable views.
+Requests for `/foo` with version _n_ get translated internally to `n.foo`, meaning the view (or table) `foo` in schema `n`. An existing database is unlikely to have schemas named 1, 2 etc, but you can choose to designate an existing schema as version 1 with the `--v1schema` command line argument.
 
 ### Releasing a new version
 
