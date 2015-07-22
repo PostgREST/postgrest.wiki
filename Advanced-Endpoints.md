@@ -26,6 +26,10 @@ SELECT *
 FROM projects 
 WHERE projects.search_text ILIKE '%search string%';
 ```
+
+Now PostgREST won't include the ```search_text``` column in the result set, for it is not a column defined in the view, but it can be used as a filter in your requests nevertheless.
+
+
 ### Views and joins
 
 TODO - write this
