@@ -96,16 +96,16 @@ CREATE TABLE "1".all_articles (
   body text,
   id serial NOT NULL,
   owner character NOT NULL,
-  CONSTRAINT posts_pkey PRIMARY KEY (id)
+  CONSTRAINT articles_pkey PRIMARY KEY (id)
 ) WITH ( OIDS=FALSE );
 
 -- view for reading/writing
 CREATE OR REPLACE VIEW "1".articles AS 
- SELECT posts.body,
-    posts.id,
-    posts.owner
+ SELECT articles.body,
+    articles.id,
+    articles.owner
    FROM "1".all_articles
-  WHERE posts.owner = current_setting('user_vars.user_id');
+  WHERE articles.owner = current_setting('user_vars.user_id');
 
 GRANT ALL ON TABLE "1".articles TO author;
 
