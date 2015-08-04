@@ -108,6 +108,7 @@ CREATE OR REPLACE VIEW "1".articles AS
   WHERE articles.owner = current_setting('user_vars.user_id');
 
 GRANT ALL ON TABLE "1".articles TO author;
+GRANT ALL ON SEQUENCE "1".all_articles_id_seq TO author;
 
 -- the trigger function to bookkeep owners
 CREATE OR REPLACE FUNCTION postgrest.update_owner()
@@ -129,7 +130,7 @@ CREATE TRIGGER articles_owner_track
   EXECUTE PROCEDURE postgrest.update_owner();
 ```
 
-Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. Also an anonymous user can see neither `articles` nor `all_articles`.
+Now a user connected as an author role will see `/articles` filtered to the ones they own. Because the filtering on the view was straightforward (no complicated joins) PostgreSQL makes the view updatable too and knows how to pass the updates down to `all_articles`. However, for an updatable view to work notice that we also had to grant privileges on the sequence `all_articles_id_seq`. Also an anonymous user can see neither `articles` nor `all_articles`.
 
 ### JSON Web Tokens
 
