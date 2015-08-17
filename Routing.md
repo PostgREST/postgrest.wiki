@@ -49,6 +49,7 @@ These operators are available:
 <tr><td><code>is</code></td><td>checking for exact equality (null,true,false)</td></tr>
 <tr><td><code>isnot</code></td><td>checking for exact inequality</td></tr>
 <tr><td><code>in</code></td><td>one of a list of values e.g. `?a=in.1,2,3`</td></tr>
+<tr><td><code>notin</code></td><td>none of a list of values e.g. `?a=notin.1,2,3`</td></tr>
 </tbody>
 </table>
 
