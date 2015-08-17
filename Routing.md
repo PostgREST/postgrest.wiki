@@ -45,6 +45,7 @@ These operators are available:
 <tr><td><code>neq</code></td><td>not equal</td></tr>
 <tr><td><code>like</code></td><td>LIKE operator (use * in place of %)</td></tr>
 <tr><td><code>ilike</code></td><td>ILIKE operator (use * in place of %)</td></tr>
+<tr><td><code>@@</code></td><td>full-text search using <code>to_tsquery</code></td></tr>
 <tr><td><code>is</code></td><td>checking for exact equality (null,true,false)</td></tr>
 <tr><td><code>isnot</code></td><td>checking for exact inequality</td></tr>
 <tr><td><code>in</code></td><td>one of a list of values e.g. `?a=in.1,2,3`</td></tr>
