@@ -143,3 +143,21 @@ Range: 0-4
 ```
 
 You can also use open-ended ranges for an offset with no limit: `Range: 10-`.
+
+### CSV
+
+Query responses default to JSON but you can get them in CSV as well. Just make your request with the header
+
+```HTTP
+Accept: text/csv
+```
+
+### Stored Procedures
+
+Be careful with this feature, in many cases there are alternatives. But if you do want to call a stored procedure, it is accessible at
+
+```HTTP
+POST /rpc/proc_name
+```
+
+If you include a JSON object in the request payload PostgREST will set a [named argument](http://www.postgresql.org/docs/9.4/static/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED) for each key/value of the object. CSV responses are not supported, only JSON.
