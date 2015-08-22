@@ -53,6 +53,8 @@ These operators are available:
 </tbody>
 </table>
 
+To negate any operator prefix it with `not` like `?a=not.eq=2`. The custom negative operators like `neq` are deprecated and will be removed in version three.
+
 For more complicated conditions, joins, or statistical functions you will have to create a new view in the database.
 
 ### Ordering
