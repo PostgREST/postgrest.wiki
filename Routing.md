@@ -16,7 +16,7 @@ There are no `deeply/nested/routes`. Each route provides `OPTIONS`, `GET`, `POST
 
 This means you don't have to create "models," "controllers," or security logic. If you want a new resource `/foo`, just create a new table or view called `foo` in a schema named after the current version number, starting at "1". For more details about versioning and the schemas see [this](https://github.com/begriffs/postgrest/wiki/API-Versioning).
 
-### Filtering
+### Filtering Rows
 
 Any column in a table can be filtered or ordered through URL query parameters. For instance, to return people aged under 13 years old:
 
@@ -56,6 +56,22 @@ These operators are available:
 To negate any operator prefix it with `not` like `?a=not.eq=2`. The custom negative operators like `neq` are deprecated and will be removed in version three.
 
 For more complicated conditions, joins, or statistical functions you will have to create a new view in the database.
+
+### Filtering Columns
+
+You can customize which columns are returned using the `select` parameter:
+
+```HTTP
+GET /people?select=age,height,weight
+```
+
+To cast the column types, add a double colon
+
+```HTTP
+GET /people?select=age::text,height,weight
+```
+
+Not all type coercions are possible, and you will get an error describing any problems from selection or type casting.
 
 ### Ordering
 
