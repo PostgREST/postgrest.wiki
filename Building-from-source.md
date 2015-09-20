@@ -12,3 +12,5 @@
     ````bash
     stack exec postgrest -- arg1 arg2  # ... your arguments after the double dashes
     ````
+
+If you want to run the test suite, stack can do that too: `stack test`.
