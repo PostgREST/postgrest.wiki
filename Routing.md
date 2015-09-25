@@ -142,9 +142,9 @@ PATCH /people?age=lt.13
 
 This affects any rows matched by the url param filters, overwrites any fields specified in in the payload JSON and leaves the other fields unaffected. Note that although the payload is not in the JSON patch format specified by [RFC6902](https://tools.ietf.org/html/rfc6902), HTTP does not specify which patch format to use. Our format is more pleasant, meant for basic field replacements, and not at all "incorrect."
 
-### Limiting
+### Limiting and counting
 
-PostgREST uses HTTP range headers for limiting and describing the size of results. Every response contains the current range and total results:
+PostgREST uses HTTP range headers for limiting and describing the size of results. Every response contains the current range and total results (unless ```count=none``` is used in a ```Prefer``` header):
 
 ```
 Range-Unit: items
@@ -161,6 +161,19 @@ Range: 0-4
 ```
 
 You can also use open-ended ranges for an offset with no limit: `Range: 10-`.
+
+Sometimes knowing the total row count of a query is unnecessary and only adds extra cost to the database query. So you can skip the count total using a ```Prefer``` header as:
+
+```
+Prefer: count=none
+```
+
+So the PostgREST response will be something like:
+
+```
+Range-Unit: items
+Content-Range → 0-14/*
+```
 
 ### CSV
 
