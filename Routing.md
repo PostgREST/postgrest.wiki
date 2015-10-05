@@ -127,7 +127,7 @@ J Doe,62,70
 Jonas,10,55
 ```
 
-An empty field (`,,`) is coerced to an empty string and the reserved word `NULL` is mapped to the SQL null value.
+An empty field (`,,`) is coerced to an empty string and the reserved word `NULL` is mapped to the SQL null value. Note that there should be no spaces between the column names and commas.
 
 ### Bulk Updates
 
