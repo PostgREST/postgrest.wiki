@@ -1,3 +1,13 @@
+## DEPRECATION WARNING
+
+PostgREST v0.3 changes how versioning works. The new docs are available at [http://postgrest.com/admin/versioning](http://postgrest.com/admin/versioning/).
+
+For additional support please visit the project [chat room](https://gitter.im/begriffs/postgrest).
+
+
+***
+
+
 ### Interface
 
 Let's separate the interface and implementation of API versioning. PostgREST inspects the `Accept` header to decide the version of a resource to serve. There is no change to the URL. ([Why not?](http://begriffs.com/posts/2014-02-10-api-versioning-best-practices-no-really.html)) For instance in
