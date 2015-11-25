@@ -1,16 +1,7 @@
-[Stack](https://github.com/commercialhaskell/stack) makes it easy to build PostgREST from source. It will install all Haskell paraphernalia on your system as needed.
+## NEW DOCUMENTATION
 
-1. [Install Stack](https://github.com/commercialhaskell/stack#how-to-install) for your platform
-2. Build the project
-    ```bash
-    git clone https://github.com/begriffs/postgrest.git
-    cd postgrest
-    stack build
-    ```
+The docs have moved to postgrest.com.
 
-3. Run the server
-    ````bash
-    stack exec postgrest -- arg1 arg2  # ... your arguments after the double dashes
-    ````
+[http://postgrest.com/install/server/#building-from-source](http://postgrest.com/install/server/#building-from-source)
 
-If you want to run the test suite, stack can do that too: `stack test`.
+For additional support please visit the project [chat room](https://gitter.im/begriffs/postgrest).
