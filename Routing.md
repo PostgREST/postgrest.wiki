@@ -1,3 +1,12 @@
+## DEPRECATION WARNING
+
+PostgREST v0.3 changes how routing works. The new docs are available at [http://postgrest.com/api/reading/](http://postgrest.com/api/reading/).
+
+For additional support please visit the project [chat room](https://gitter.im/begriffs/postgrest).
+
+
+***
+
 ### URLs
 
 The list of accessible tables and views is returned at:
