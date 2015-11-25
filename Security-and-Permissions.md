@@ -1,3 +1,12 @@
+## DEPRECATION WARNING
+
+PostgREST v0.3 changes how security works. The new docs are available at [http://postgrest.com/admin/security](http://postgrest.com/admin/security/).
+
+For additional support please visit the project [chat room](https://gitter.im/begriffs/postgrest).
+
+
+***
+
 ### Scaffolding roles
 
 PostgREST supports both anonymous and authenticated access. It requires information about two database roles (not necessarily distinct).
