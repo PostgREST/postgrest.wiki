@@ -1,2 +1,0 @@
-* The special *not* operators like neq, notin, etc. Use the general negation `not.eq`, `not.in` instead.
-* POST /postgrest/users. Use PUT /postgrest/users?id=username instead because it can update and insert.
