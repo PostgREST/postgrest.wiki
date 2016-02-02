@@ -90,7 +90,7 @@ The reserved word `order` applies an `ORDER BY` clause.  It uses a comma-separat
 GET /people?order=age.desc,height.asc
 ```
 
-If no direction is specified it defaults to descending order:
+If no direction is specified it defaults to ascending order:
 
 ```HTTP
 GET /people?order=age
