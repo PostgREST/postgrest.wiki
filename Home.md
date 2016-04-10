@@ -1,1 +1,1 @@
-Welcome to the dbapi wiki!
+Welcome to the PostgREST wiki!
