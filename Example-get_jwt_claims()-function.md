@@ -3,7 +3,7 @@ It is especially useful in the case of a PostgreSQL database running on Amazon's
 
 **NOTE:** The part of this example returning an actual jwt_claims type might be obsolete in PostgREST 0.4, but the general principle should still apply with a jsonb type.
 
-```
+```sql
 BEGIN;
 
 SET SEARCH_PATH TO application;
@@ -39,7 +39,7 @@ COMMIT;
 ```
 
 The function can then be used in other parts of your schema:
-```
+```sql
 CREATE POLICY can_insert
   ON configuration
 FOR INSERT WITH CHECK
@@ -49,7 +49,7 @@ FOR INSERT WITH CHECK
     FROM application.get_jwt_claims() jwt));
 ```
 
-```
+```sql
 CREATE OR REPLACE VIEW timezone_preferences AS (WITH corp AS (
   SELECT coalesce("value" -> 'corporate_timezones', '[]') AS timezones
   FROM application.tenant_configuration
@@ -85,7 +85,7 @@ CREATE OR REPLACE VIEW timezone_preferences AS (WITH corp AS (
   FROM pers);
 ```
 
-```
+```sql
 CREATE OR REPLACE VIEW who_am_i AS (
   SELECT
       jsonb_build_object(
