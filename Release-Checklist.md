@@ -37,6 +37,7 @@ If other people want to begin helping me with some of these items, here is what 
   * (Some of this git workflow depends on the branching model we continue to use in the future)
   * check that docs master branch is ahead of previous version
   * create new vx.y.z branch on docs off master
+  * In `conf.py`, change the `version` and `release`.
   * Enable the build for this branch on Read The Docs(you might have to build another branch such as "latest" to refresh available branchs on rtd)
   * Change docs root redirect to point at new version on Read The Docs
 
