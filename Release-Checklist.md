@@ -7,17 +7,17 @@
 * Create branch build-x.y.z from the top of master. This branch will allow us to bump versions and test that the code builds on all platforms. When We've finished our work this branch will be squashed, merged, and tagged. Bump the version in these files:
   * postgrest.cabal
   * app.json
-  * docker/Dockerfile
+  * ~~docker/Dockerfile~~(automated now)
 * Update the "Unreleased" changelog entries to the new version
   * Add new empty "Unreleased" section for future work
 * ~~Build binaries on each platform~~(automated now)
 * Merge build branch, and tag master with vx.y.z.w
 * `git push origin vx.y.z.w`
 * ~~Create new release~~(automated now)
-  * Name it vx.y.z.w from tag
-  * Copy in changelog markdown entry to new release text
+  * ~~Name it vx.y.z.w from tag~~
+  * ~~Copy in changelog markdown entry to new release text~~
   * Compute hash of each binary and include SHAs in release text (I haven't been doing this but it would be nice)
-  * Attach the binaries in Github form and upload them
+  * ~~Attach the binaries in Github form and upload them~~
 * ~~Tag a dockerhub release~~(automated now)
 * Push to hackage
 * Build, review, and push updated docs. I release a new docs version for each minor or major version, but continue editing in place for patch releases
